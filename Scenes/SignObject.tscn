@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://16uam1uxf0r4"]
+
+[ext_resource type="Texture2D" uid="uid://btlmnqkhobfmc" path="res://Assets/sprites/world_tileset.png" id="1_58mff"]
+[ext_resource type="Script" path="res://Scripts/interactable.gd" id="2_v5707"]
+[ext_resource type="PackedScene" uid="uid://ddkamdyxojqbg" path="res://Scenes/interaction/interaction area/interaction_area.tscn" id="3_662qe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_unhkw"]
+size = Vector2(26, 23)
+
+[node name="SignObject" type="Sprite2D"]
+texture_filter = 1
+position = Vector2(8, -8)
+texture = ExtResource("1_58mff")
+region_enabled = true
+region_rect = Rect2(128, 48, 16, 16)
+script = ExtResource("2_v5707")
+
+[node name="InteractionArea" parent="." instance=ExtResource("3_662qe")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_unhkw")

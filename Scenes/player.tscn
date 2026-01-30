@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://7eamck6uiohk"]
+
+[ext_resource type="Texture2D" uid="uid://uogjn1fq1tpt" path="res://Assets/sprites/PrototypePlayerSpritesheet.png" id="1_2vl23"]
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_g3su0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0teld"]
+atlas = ExtResource("1_2vl23")
+region = Rect2(16, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e5hek"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0teld")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta3ow"]
+size = Vector2(12, 15.5)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 5
+script = ExtResource("1_g3su0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(8, -16)
+sprite_frames = SubResource("SpriteFrames_e5hek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7, -7.75)
+shape = SubResource("RectangleShape2D_ta3ow")

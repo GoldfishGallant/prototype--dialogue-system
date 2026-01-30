@@ -1,0 +1,88 @@
+{
+	"FirstSign" : { 
+		"Default" : {
+			"Temporary" : "False",
+			
+			"Text" : [
+				"You inspect an old decrepit sign, it's practically cracked in two.",
+				"It Reads:",
+				"Dangerous monsters lie in the cavern ahead. BEWARE."
+				],
+			},
+		
+			
+
+		"RepairSign?" : {
+			"Temporary" : "False",
+			
+			"Text" : [
+				"Do you want to try and repair the sign?",
+				],
+			
+			"Prompts": [
+				{"Option": "Yes", 
+				"NextKeys" : ["SignRepaired"]},
+				
+				{"Option": "No", 
+				"NextKeys" : ["SignRepairedNo"]},
+				
+				{"Option": "TWOTWOTWOTWO", 
+				"NextKeys" : ["SignRepairedNo"]}
+				],
+				
+			
+			},
+
+		"SignRepaired" : {
+			"Temporary" : "False",
+			
+			"Text" : [
+				"You fashion some firm reed around the splitting edges of the sign.",
+				"It seems like its doing just a little better."
+				],
+				
+			"Object Changes": {
+				"NewTree" : "RepairedFirstSign",
+				"NewKeys" : []
+				},
+			
+			
+			
+			},
+
+		"SignRepairedNo" : {
+			"Temporary" : "True",
+			
+			"Text" : [
+				"You decide not to repair the sign."
+				],
+			},
+			
+		},
+
+
+
+"RepairedFirstSign" : {
+		"Default" : {
+			"Temporary" : "False",
+			
+			"Text" : [
+				"Dangerous monsters lie in the cavern ahead. BEWARE.",
+				"This sign appears like it has weathered some hardships",
+				"But it looks like it's going to be okay."],
+			},
+		},
+
+
+
+	"TownSign" : {
+		"Default" : {
+			"Temporary" : "False",
+			
+			"Text" : [
+				"WELCOME TO MOUNTVALE",
+				"A magical place, where the youth and the old prosper akin.",
+				"Where tales of legend and those of leisure are brought alive."],
+			},
+		},
+}	

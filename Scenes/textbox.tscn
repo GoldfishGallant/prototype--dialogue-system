@@ -1,0 +1,107 @@
+[gd_scene load_steps=7 format=3 uid="uid://deqtaon82ikli"]
+
+[ext_resource type="Script" path="res://Scripts/textbox.gd" id="1_67hcs"]
+[ext_resource type="FontFile" uid="uid://b2gkvn84rnwn6" path="res://Assets/fonts/DTM-Mono.otf" id="1_f1ci5"]
+[ext_resource type="Texture2D" uid="uid://l6admarxkbs0" path="res://Assets/sprites/TEXTBOXTEST1.png" id="2_f6qps"]
+[ext_resource type="Texture2D" uid="uid://cvoimya5qy2xd" path="res://Assets/sprites/Undertale_red_soul.svg.png" id="3_1cmge"]
+[ext_resource type="Script" path="res://Scenes/selector.gd" id="4_bjhws"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3osnu"]
+texture = ExtResource("2_f6qps")
+
+[node name="Textbox" type="CanvasLayer"]
+script = ExtResource("1_67hcs")
+
+[node name="TextboxContainer" type="MarginContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -616.0
+offset_bottom = -501.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_right = 128
+
+[node name="Panel" type="Panel" parent="TextboxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_3osnu")
+
+[node name="MarginContainer" type="MarginContainer" parent="TextboxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="TextboxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="StandardText" type="HBoxContainer" parent="TextboxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Start" type="Label" parent="TextboxContainer/MarginContainer/StandardText"]
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_f1ci5")
+theme_override_font_sizes/font_size = 30
+text = "*"
+
+[node name="Text" type="Label" parent="TextboxContainer/MarginContainer/StandardText"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_f1ci5")
+theme_override_font_sizes/font_size = 30
+text = "Custom Text!"
+autowrap_mode = 3
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="End" type="Label" parent="TextboxContainer/MarginContainer/StandardText"]
+custom_minimum_size = Vector2(10, 20)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("1_f1ci5")
+
+[node name="Prompts" type="HBoxContainer" parent="TextboxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Prompt1" type="Label" parent="TextboxContainer/MarginContainer/Prompts"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_f1ci5")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+
+[node name="Prompt3" type="Label" parent="TextboxContainer/MarginContainer/Prompts"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_f1ci5")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Prompt2" type="Label" parent="TextboxContainer/MarginContainer/Prompts"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_f1ci5")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="Selector" type="Sprite2D" parent="TextboxContainer"]
+position = Vector2(575, 35)
+scale = Vector2(0.0133362, 0.0133362)
+texture = ExtResource("3_1cmge")
+script = ExtResource("4_bjhws")

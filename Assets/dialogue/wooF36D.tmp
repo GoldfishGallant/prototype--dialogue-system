@@ -1,0 +1,52 @@
+{
+	"FirstSign" : { 
+		"Default" : {
+			"Text" : [
+				"You inspect an old decrepit sign, it's practically cracked in two.",
+				"It Reads:",
+				"Dangerous monsters lie in the cavern ahead. BEWARE."
+				],
+			},
+
+		"RepairSign?" : {
+			"Text" : [
+				"Do you want to try and repair the sign?",
+				],
+			
+			"Prompts": [
+				{"Option": "Yes", 
+				"NextKey" : ["SignRepaired"]},
+				
+				{"Option": "No", 
+				"NextKey" : ["SignRepairedNo"]},
+				
+				{"Option": "TWOTWOTWOTWO", 
+				"NextKey" : ["SignRepairedNo"]}
+				],
+			},
+
+		"SignRepaired" : {
+			"Text" : [
+				"You fashion some firm reed around the splitting edges of the sign.",
+				"It seems like its doing just a little better."
+				],
+			},
+
+		"SignRepairedNo" : {
+			"Text" : [
+				"You decide not to repair the sign."
+				],
+			
+			},
+			
+		},
+
+	"TownSign" : {
+		"Default" : {
+			"Text" : [
+				"WELCOME TO MOUNTVALE",
+				"A magical place, where the youth and the old prosper akin.",
+				"Where tales of legend and those of leisure are brought alive."],
+			},
+		},
+}	
